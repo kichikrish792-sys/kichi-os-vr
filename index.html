@@ -627,23 +627,23 @@
   .topbtn{padding:8px 10px;min-height:38px}
   .topbtn .lbl{display:none}
   /* big central floating menu */
-  .x-welcome{width:min(880px,95vw);top:47%;max-height:calc(100dvh - 150px);padding:20px 26px 18px;border-radius:32px;overflow:auto}
+  .x-welcome{width:min(880px,95vw);top:47%;max-height:calc(100dvh - 196px);padding:20px 26px 18px;border-radius:32px;overflow:auto}
   .welcome-logo{width:66px;height:66px;border-radius:18px;margin-bottom:8px}
   .x-welcome h1{font-size:clamp(22px,3.4vw,30px)}
   .x-welcome p{font-size:14px;margin:4px 0}
   .gesture-row{display:none!important}
   .x-welcome .note-box{display:none}
   .home-label{margin:14px 0 10px;font-size:12.5px}
-  .home-grid{grid-template-columns:repeat(6,1fr);gap:12px}
-  .home-tile{padding:16px 4px 12px;border-radius:22px;font-size:14px;gap:9px}
-  .home-tile .win-ico{width:64px;height:64px;border-radius:19px}
-  .home-tile .win-ico svg{width:33px;height:33px}
+  .home-grid{grid-template-columns:repeat(4,1fr);gap:12px;max-width:660px;margin:0 auto}
+  .home-tile{padding:16px 4px 12px;border-radius:22px;font-size:15px;gap:9px}
+  .home-tile .win-ico{width:72px;height:72px;border-radius:21px}
+  .home-tile .win-ico svg{width:37px;height:37px}
   .x-welcome .cta{margin:16px 0 2px}
-  /* bigger dock, readable in VR box */
-  .x-dock{width:min(1020px,98vw);padding:10px 14px 14px;border-radius:30px;gap:2px}
-  .dock-btn{flex:1;font-size:12px;gap:5px}
-  .dock-btn .dico{width:56px;height:56px;border-radius:17px}
-  .dock-btn .dico svg{width:29px;height:29px}
+  /* dock: only Menu, YouTube, Browser, Games — big icons + labels */
+  .x-dock{width:min(720px,96vw);padding:12px 18px 16px;border-radius:32px;gap:8px}
+  .dock-btn{flex:1;font-size:15px;font-weight:800;gap:7px;padding:6px 2px 4px}
+  .dock-btn .dico{width:72px;height:72px;border-radius:21px}
+  .dock-btn .dico svg{width:37px;height:37px}
   /* windows float centre, drag pill under content */
   .win{border-radius:28px}
   .win-body{padding-bottom:44px}
@@ -672,10 +672,10 @@
     .home-tile .win-ico svg{width:25px;height:25px}
     .x-welcome .cta{margin-top:10px}
     .x-welcome .cta .btn{padding:9px 14px;font-size:13px}
-    .x-dock{padding:6px 10px 8px;bottom:max(8px,var(--bottom-padding,0px))}
-    .dock-btn{font-size:10.5px}
-    .dock-btn .dico{width:42px;height:42px;border-radius:14px}
-    .dock-btn .dico svg{width:22px;height:22px}
+    .x-dock{padding:7px 14px 10px;bottom:max(8px,var(--bottom-padding,0px))}
+    .dock-btn{font-size:13px;gap:4px}
+    .dock-btn .dico{width:52px;height:52px;border-radius:16px}
+    .dock-btn .dico svg{width:27px;height:27px}
     .brand .logo{width:28px;height:28px}
     .topbtn{min-height:32px;padding:6px 8px}
   }
@@ -686,19 +686,19 @@
     .brand b{font-size:11px}
     .topbtn{padding:6px;min-height:32px}
     .topbtn svg{width:15px;height:15px}
-    .x-welcome{top:calc(50% - 34px);max-height:calc(100dvh - 178px - var(--bottom-padding,0px));padding:14px 14px 12px}
+    .x-welcome{top:calc(50% - 34px);max-height:calc(100dvh - 206px - var(--bottom-padding,0px));padding:14px 14px 12px}
     .welcome-logo{width:48px;height:48px;border-radius:14px;margin-bottom:6px}
     .x-welcome h1{font-size:20px}
     .x-welcome p{font-size:12.5px}
     .home-label{margin:10px 0 8px}
     .home-grid{grid-template-columns:repeat(4,1fr);gap:8px}
-    .home-tile{padding:10px 2px 8px;font-size:11.5px;gap:6px}
-    .home-tile .win-ico{width:44px;height:44px;border-radius:14px}
-    .home-tile .win-ico svg{width:23px;height:23px}
-    .x-dock{display:flex;width:98vw;padding:8px 6px}
-    .dock-btn{font-size:0;gap:0;padding:3px 0}
-    .dock-btn .dico{width:38px;height:38px;border-radius:13px}
-    .dock-btn .dico svg{width:20px;height:20px}
+    .home-tile{padding:10px 2px 8px;font-size:13px;gap:6px}
+    .home-tile .win-ico{width:52px;height:52px;border-radius:16px}
+    .home-tile .win-ico svg{width:27px;height:27px}
+    .x-dock{display:flex;width:min(560px,96vw);padding:10px 8px 12px;gap:4px}
+    .dock-btn{font-size:13px;gap:5px;padding:4px 0 3px}
+    .dock-btn .dico{width:56px;height:56px;border-radius:17px}
+    .dock-btn .dico svg{width:29px;height:29px}
   }
 </style>
 </head>
@@ -744,7 +744,7 @@
           <button class="btn" id="ctaDemo">▶ Demo</button>
           <button class="btn amber" id="ctaVR">🥽 VR Box</button>
         </div>
-        <div class="note-box"><b>✋ Kai gestures auto ON:</b> open palm ✋ 1 second kaattu = menu open, fist ✊ kaattu = app close. <b>M</b> = menu, <b>Esc</b> = app close.<br><b>Honest-a sollanum na:</b> idhu <b>web version v2.0</b> dhaan. Dock-la <b>Apps</b> press panna ella feature-um varum: Phone Apps (web versions), PC Screen, Controller, <b>📁 Games folder-la 8 Games</b> (🔱 Pei Sanda, ⚔️ Katana, 🖊️ Bench Sanda Mini, 🪙 Coin Catch, 🚗 Car Race, 🏍️ Bike Ride, ✈️ Aeroplane, 🚁 Drone Fly), 📺 OTT folder (Netflix, Prime, JioHotstar, SonyLIV, ZEE5, Aha, Sun NXT), 📈 Trading (watchlist + chart + budget calculator), 9:16 Recording, Photos, Teleprompter, Translate, 360/3D Cinema. Native APK madhiri phone-oda sondha app-um wireless debugging-um web-la mudiyaadhu, sila website security nala iframe-la open aagadhu — appodhu ↗ Open use pannu. VR box-la phone-a landscape vechu paatha best.</div>
+        <div class="note-box"><b>✋ Kai gestures auto ON:</b> open palm ✋ 1 second kaattu = menu open, fist ✊ kaattu = app close. <b>M</b> = menu, <b>Esc</b> = app close.<br><b>Honest-a sollanum na:</b> idhu <b>web version v2.0</b> dhaan. Dock-la <b>Menu</b> press panna ella feature-um varum: Phone Apps (web versions), PC Screen, Controller, <b>📁 Games folder-la 8 Games</b> (🔱 Pei Sanda, ⚔️ Katana, 🖊️ Bench Sanda Mini, 🪙 Coin Catch, 🚗 Car Race, 🏍️ Bike Ride, ✈️ Aeroplane, 🚁 Drone Fly), 📺 OTT folder (Netflix, Prime, JioHotstar, SonyLIV, ZEE5, Aha, Sun NXT), 📈 Trading (watchlist + chart + budget calculator), 9:16 Recording, Photos, Teleprompter, Translate, 360/3D Cinema. Native APK madhiri phone-oda sondha app-um wireless debugging-um web-la mudiyaadhu, sila website security nala iframe-la open aagadhu — appodhu ↗ Open use pannu. VR box-la phone-a landscape vechu paatha best.</div>
       </section>
 
       <div id="keyboard" class="x-keyboard" hidden>
@@ -752,7 +752,7 @@
         <div id="kbRows"></div>
       </div>
 
-      <nav id="dock" class="x-dock" aria-label="Kichi OS apps"></nav>
+      <nav id="dock" class="x-dock" aria-label="Menu, YouTube, Browser, Games"></nav>
       <div id="toast" class="x-toast" role="status"></div>
       <div id="gestureHud" class="gesture-hud" role="status"><div class="gesture-ring" id="gestureRing"><span id="gestureIcon">✋</span></div><span id="gestureText">Kai gesture…</span></div>
     </div>
@@ -1722,7 +1722,7 @@ var APPS = {
     + '<div class="link-card"><div class="win-ico" style="background:#6ee7b7">'+ICONS.drkichi+'</div><div style="flex:1"><b>Dr.Kichi Physio</b><br><span class="hint">Exercises, posture, physio help 🏥</span></div><a class="btn primary" href="https://dr-kichi.netlify.app" target="_blank" rel="noopener">↗ Open</a></div>'
     + '<iframe src="https://dr-kichi.netlify.app" title="Dr.Kichi" style="height:360px" loading="lazy"></iframe>';
   }},
-  apps:{name:"Apps", sub:"games + ella feature-um", color:"#2dd4bf", w:620, h:640, body:function(){
+  apps:{name:"Menu", sub:"ella apps-um inga iruku", color:"#2dd4bf", w:620, h:640, body:function(){
     var ids = ["ott","trading","youtube","browser","phoneapps","pc","controller","record","photos","prompter","translate","notes","calculator","clock","cinema","bench","drkichi","settings","help"];
     return '<b>📁 Games folder</b><p class="hint">Ella 8 game-um indha folder ulla dhaan iruku — open panni vilayadu 🎮</p><div class="game-grid">'
       + '<button class="game-tile" data-open="games"><span class="win-ico" style="background:'+APPS.games.color+'">'+ICONS.games+'</span>Games<small>📁 8 games folder</small></button>'
@@ -3988,7 +3988,7 @@ var APPS = {
     + '<div class="note-box"><b>Web version limit:</b> phone-oda sondha app wireless debugging vazhiya varadhu, second phone pair panna server thevai, sila site iframe-la block aagum. Full power venumna native APK dhaan next step.</div>';
   }}
 };
-var DOCK_ORDER = ["apps","games","ott","trading","youtube","browser","notes","calculator","cinema","bench","drkichi","settings"];
+var DOCK_ORDER = ["apps","youtube","browser","games"];
 
 function youtubeId(url){
   var m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
@@ -4035,7 +4035,7 @@ function openApp(id){
   focusWin(win);
   win.addEventListener("pointerdown", function(){ focusWin(win); });
   $(".close",win).onclick = function(){ closeApp(id); };
-  $(".min",win).onclick = function(){ win.style.display="none"; scheduleSync(); toast(app.name+" minimize — dock-la tap panna varum"); };
+  $(".min",win).onclick = function(){ win.style.display="none"; scheduleSync(); toast(app.name+" minimize — Menu-la irundhu marubadiyum open pannalam"); };
   $(".max",win).onclick = function(){ toggleMax(win); };
   makeDraggable(win, $(".win-head",win), "move");
   makeDraggable(win, $(".win-dragbar",win), "move");
@@ -4089,7 +4089,7 @@ function buildDock(){
     var app = APPS[id];
     var b = document.createElement("button");
     b.className = "dock-btn"; b.dataset.app = id;
-    var shortName = {calculator:"Calc",bench:"Bench",trading:"Trading",youtube:"YouTube",settings:"Settings"}[id] || app.name;
+    var shortName = {apps:"Menu",youtube:"YouTube",browser:"Browser",games:"Games",calculator:"Calc",bench:"Bench",trading:"Trading",settings:"Settings"}[id] || app.name;
     b.setAttribute("aria-label", app.name);
     b.innerHTML = '<span class="dico" style="background:'+app.color+'">'+ICONS[id]+'</span>'+shortName+'<span class="dot"></span>';
     b.onclick = function(){ hideWelcome(); openApp(id); };
@@ -4820,11 +4820,11 @@ addEventListener("resize", function(){
 /* ================= spatial VR home layer ================= */
 (function(){
   /* central home panel app grid */
-  var HOME_APPS = ["games","ott","trading","youtube","browser","apps","cinema","bench","drkichi","notes","calculator","settings"];
+  var HOME_APPS = ["apps","youtube","browser","games"];
   var welcome = document.getElementById("welcome");
   if(welcome && typeof APPS !== "undefined"){
     var label = document.createElement("div");
-    label.className = "home-label"; label.textContent = "Apps — tap / pinch pannu";
+    label.className = "home-label"; label.textContent = "Tap / pinch pannu";
     var grid = document.createElement("div");
     grid.className = "home-grid";
     HOME_APPS.forEach(function(id){
@@ -4832,7 +4832,7 @@ addEventListener("resize", function(){
       var b = document.createElement("button");
       b.className = "home-tile"; b.dataset.app = id;
       b.setAttribute("aria-label", app.name);
-      var shortName = {calculator:"Calc",bench:"Bench",trading:"Trading",youtube:"YouTube",settings:"Settings"}[id] || app.name;
+      var shortName = {apps:"Menu",youtube:"YouTube",browser:"Browser",games:"Games",calculator:"Calc",bench:"Bench",trading:"Trading",settings:"Settings"}[id] || app.name;
       b.innerHTML = '<span class="win-ico" style="background:'+app.color+'">'+ICONS[id]+'</span>'+shortName;
       b.onclick = function(){ hideWelcome(); openApp(id); };
       grid.appendChild(b);
