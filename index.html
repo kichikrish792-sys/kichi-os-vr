@@ -64,6 +64,19 @@
   .game-canvas{width:100%;height:370px;background:linear-gradient(180deg,#2e1065 0%,#ea580c 55%,#fbbf24 72%,#1a2e05 100%);border-radius:16px;border:1px solid var(--line);touch-action:none;display:block}
   .rec-preview{width:min(270px,80%);aspect-ratio:9/16;background:#000;border-radius:16px;border:1px solid var(--line);display:block;margin:12px auto;object-fit:cover}
   .lang-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .place-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+  .pl-card{position:relative;border-radius:16px;overflow:hidden;border:2px solid rgba(245,185,33,.35);padding:0;background:#0a1430;color:#fff;text-align:left;min-height:104px}
+  .pl-card img{width:100%;height:104px;object-fit:cover;display:block}
+  .pl-card span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-weight:800;font-size:13px;background:linear-gradient(180deg,transparent,rgba(2,6,20,.88))}
+  .pl-card.active{border-color:#f5b921;box-shadow:0 0 0 2px rgba(245,185,33,.55),0 12px 28px rgba(0,0,0,.5)}
+  .pl-card.active span::after{content:"  ✓ ippo idhu";color:#ffe9a8;font-size:11px}
+  .gp-live{font-family:"IBM Plex Mono",monospace;font-size:12px;background:rgba(3,7,20,.75);border:1px solid rgba(245,185,33,.35);border-radius:12px;padding:10px 12px;line-height:1.7;word-break:break-word}
+  #lensTest{position:absolute;inset:0;z-index:46;pointer-events:none;display:none}
+  #lensTest.on{display:block}
+  #lensTest i{position:absolute;top:50%;width:54px;height:54px;transform:translate(-50%,-50%);border:2px solid #f5b921;border-radius:50%}
+  #lensTest i::before,#lensTest i::after{content:"";position:absolute;background:#f5b921}
+  #lensTest i::before{left:50%;top:-14px;width:2px;height:82px}
+  #lensTest i::after{top:50%;left:-14px;height:2px;width:82px}
   #vrDivider{display:none;position:absolute;left:50%;top:0;width:5px;height:100%;background:#000;z-index:60;transform:translateX(-50%);box-shadow:-1px 0 0 rgba(245,185,33,.25),1px 0 0 rgba(245,185,33,.25)}
   body.vr #vrDivider{display:block}
 
@@ -1286,6 +1299,7 @@ var ICONS = {
   dronefly:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="10" width="6" height="5" rx="2"/><path d="M9 11L4.5 7M15 11l4.5-4M9 14l-4 3.5M15 14l4 3.5"/><ellipse cx="4" cy="6" rx="3" ry="1.4"/><ellipse cx="20" cy="6" rx="3" ry="1.4"/><ellipse cx="4" cy="18.5" rx="3" ry="1.4"/><ellipse cx="20" cy="18.5" rx="3" ry="1.4"/><circle cx="12" cy="17.5" r="1.6"/></svg>',
   trading:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M6 15l4-5 3.5 3L19 6"/><path d="M15 6h4v4"/></svg>',
   ott:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="13" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/><path d="M8 21h8"/></svg>',
+  places:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
   translate:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h9M8.5 3v2c0 4-2.5 7.5-5.5 9.5M6 8.5c1.5 2.8 4 5 7 6"/><path d="M13 21l4-9 4 9M14.5 17.5h5"/></svg>'
 };
 
@@ -2421,7 +2435,7 @@ var APPS = {
     + '<div class="row" style="margin-top:12px"><input class="field ci-link" placeholder="YouTube link…"><button class="btn primary ci-play">▶ Play</button></div>'
     + '<div class="row" style="margin-top:10px"><label class="btn amber" style="cursor:pointer">📁 Video file<input type="file" accept="video/*" class="ci-file" hidden></label>'
     + '<button class="btn ci-mode active" data-mode="normal">Normal</button><button class="btn ci-mode" data-mode="sbs">🥽 3D SBS</button><button class="btn ci-mode" data-mode="360">🌐 360 drag</button></div>'
-    + '<div class="row" style="margin-top:10px"><button class="btn ci-dim" aria-pressed="false">🌙 Lights dim</button><button class="btn ci-max">⛶ Periya screen</button></div>'
+    + '<div class="row" style="margin-top:10px"><button class="btn ci-dim" aria-pressed="false">🌙 Lights dim</button><button class="btn ci-max">⛶ Periya screen</button><button class="btn amber ci-demo360">🌐 Demo 360</button><button class="btn amber ci-demo3d">🥽 Demo 3D</button></div>'
     + '<p class="hint">3D SBS: VR box-la rendu kannukum separate image. 360: equirectangular 360 video file select panni, screen-a drag panna suthi paakalam.</p>';
   }, init:function(win){
     var fileUrl=null, mode="normal", yaw=0.5, pitch=0.5, raf360=0;
@@ -2462,11 +2476,48 @@ var APPS = {
       }
       scheduleSync();
     }
+    function demoSrc(){ return "assets/scene-"+state.place+".jpg"; }
+    function demo3d(){
+      var src=demoSrc();
+      $(".ci-box",win).innerHTML='<div class="sbs-wrap" style="width:100%;height:100%"><img src="'+src+'" alt="3D left eye" style="width:100%;height:100%;object-fit:cover"><img src="'+src+'" alt="3D right eye" style="width:100%;height:100%;object-fit:cover;transform:translateX(-6px) scale(1.03)"></div>';
+      toast("🥽 3D SBS demo — VR Box-la paaru. Video file select panna adhu 3D-la varum");
+      scheduleSync();
+    }
+    function demo360(){
+      var img=new Image(); img.src=demoSrc();
+      $(".ci-box",win).innerHTML='<canvas class="ci-360" width="640" height="360" style="width:100%;height:100%;touch-action:none;cursor:grab" aria-label="360 demo drag to look around"></canvas>';
+      var cv=$(".ci-360",win), c2=cv.getContext("2d"), drag=null, t0=Date.now();
+      cancelAnimationFrame(raf360);
+      function draw(){
+        if(!document.body.contains(cv)) return;
+        if(img.complete && img.naturalWidth){
+          var sw=img.naturalWidth*0.42, sh=img.naturalHeight*0.72;
+          var auto=((Date.now()-t0)/26000)%1;
+          var cx=((yaw+auto*0.12)%1)*img.naturalWidth;
+          var sx=((cx-sw/2)%img.naturalWidth+img.naturalWidth)%img.naturalWidth;
+          var sy=Math.max(0,Math.min(img.naturalHeight-sh,pitch*img.naturalHeight-sh/2));
+          var first=Math.min(sw,img.naturalWidth-sx);
+          c2.drawImage(img,sx,sy,first,sh,0,0,cv.width*(first/sw),cv.height);
+          if(sx+sw>img.naturalWidth){ var rest=sw-first; c2.drawImage(img,0,sy,rest,sh,cv.width*(1-rest/sw),0,cv.width*(rest/sw),cv.height); }
+          c2.fillStyle="rgba(2,6,20,.55)"; c2.fillRect(14,cv.height-44,252,30);
+          c2.fillStyle="#ffe9a8"; c2.font="700 16px Manrope,sans-serif"; c2.fillText("🌐 360 demo — drag panni suthu",24,cv.height-23);
+        }
+        raf360=requestAnimationFrame(draw);
+      }
+      draw();
+      cv.addEventListener("pointerdown",function(e){ drag={x:e.clientX,y:e.clientY,yaw:yaw,pitch:pitch}; });
+      cv.addEventListener("pointermove",function(e){ if(!drag) return; yaw=drag.yaw-(e.clientX-drag.x)/420; pitch=Math.max(0.2,Math.min(0.8,drag.pitch-(e.clientY-drag.y)/420)); });
+      cv.addEventListener("pointerup",function(){ drag=null; });
+      toast("🌐 360 demo — drag panna suthi paakalam");
+      scheduleSync();
+    }
+    $(".ci-demo360",win).onclick=function(){ mode="360"; $$(".ci-mode",win).forEach(function(x){ x.classList.toggle("active",x.dataset.mode==="360"); }); demo360(); };
+    $(".ci-demo3d",win).onclick=function(){ mode="sbs"; $$(".ci-mode",win).forEach(function(x){ x.classList.toggle("active",x.dataset.mode==="sbs"); }); demo3d(); };
     $$(".ci-mode",win).forEach(function(b){
       b.onclick=function(){
         mode=b.dataset.mode;
         $$(".ci-mode",win).forEach(function(x){ x.classList.toggle("active",x===b); });
-        if(mode!=="normal" && !fileUrl) toast("First oru video file select pannu kichi 📁");
+        if(mode!=="normal" && !fileUrl){ if(mode==="360") demo360(); else demo3d(); return; }
         render();
       };
     });
@@ -2503,7 +2554,7 @@ var APPS = {
     + '<iframe src="https://dr-kichi.netlify.app" title="Dr.Kichi" style="height:360px" loading="lazy"></iframe>';
   }},
   apps:{name:"Menu", sub:"ella apps-um inga iruku", color:"#2dd4bf", w:620, h:640, body:function(){
-    var ids = ["ott","trading","youtube","browser","phoneapps","pc","controller","record","photos","prompter","translate","notes","calculator","clock","cinema","bench","drkichi","settings","help"];
+    var ids = ["places","cinema","photos","prompter","translate","phoneapps","pc","controller","record","settings","ott","trading","youtube","browser","notes","calculator","clock","bench","drkichi","help"];
     return '<b>📁 Games folder</b><p class="hint">Ella 8 game-um indha folder ulla dhaan iruku — open panni vilayadu 🎮</p><div class="game-grid">'
       + '<button class="game-tile" data-open="games"><span class="win-ico" style="background:'+APPS.games.color+'">'+ICONS.games+'</span>Games<small>📁 8 games folder</small></button>'
       + '</div><b>Ella Kichi OS VR features</b><p class="hint">Edhu venumo tap / pinch pannu — floating window-la open aagum.</p><div class="app-grid">'
@@ -2521,12 +2572,13 @@ var APPS = {
   }, init:function(win){
     var frame=$(".pa-frame",win), open=$(".pa-open",win), name=$(".pa-name",win);
     $$(".pa-chip",win).forEach(function(c){
-      c.onclick=function(){ frame.src=c.dataset.u; open.href=c.dataset.u; name.textContent=c.textContent+" — window ulla varalana ↗ Open press pannu"; scheduleSync(); };
+      c.onclick=function(){ $$(".pa-chip",win).forEach(function(x){ x.classList.toggle("active",x===c); }); frame.src=c.dataset.u; open.href=c.dataset.u; name.textContent=c.textContent+" — window ulla varalana ↗ Open press pannu"; scheduleSync(); };
     });
   }},
   pc:{name:"PC Screen", sub:"screen share window", color:"#a5b4fc", w:640, h:560, body:function(){ return ''
     + '<div class="embed-box pc-box" style="aspect-ratio:16/10"><div>🖥️ PC / screen inga varum<br><span class="hint">Start press panna browser kekum — endha screen / window / tab venumo select pannu.</span></div></div>'
-    + '<div class="row" style="margin-top:12px"><button class="btn primary pc-start">▶ Screen Share Start</button><button class="btn pc-stop">⏹ Stop</button></div>'
+    + '<div class="row" style="margin-top:12px"><button class="btn primary pc-start">▶ Screen Share Start</button><button class="btn pc-stop">⏹ Stop</button><button class="btn pc-full">⛶ Fullscreen</button></div>'
+    + '<b style="display:block;margin-top:14px">🖥️ PC screen eppadi kondu varadhu — guide</b><ol class="steps"><li>PC-la Chrome / Edge open panni indha Kichi OS page-a open pannu.</li><li>Menu → <b>PC Screen</b> → <b>▶ Screen Share Start</b> press pannu.</li><li>Browser kekum: <b>Entire screen / Window / Tab</b> — venundha select panni Share kodu.</li><li>PC screen indha floating window ulla live-a varum. Window drag / resize / ⛶ periya screen pannaalam.</li><li>Phone-la paakanumna: phone browser-la screen-share support kammi — PC-la dhaan best. Vera device PC-a wireless-a receive panna server thevai, adhu native APK feature.</li></ol>'
     + '<div class="note-box" style="margin-top:12px"><b>Eppadi use pannanum:</b> PC-la indha page open panni Screen Share Start pannu — PC screen, oru app window, illa oru tab-a floating window-la kaatlam. <b>Honest note:</b> vera device-la iruka PC screen-a wireless-a inga receive panna web-la server illama mudiyaadhu; adhu native app feature. Phone browser-la screen share support illama irukalam — PC Chrome/Edge-la best work aagum.</div>';
   }, init:function(win){
     var stream=null;
@@ -2541,20 +2593,37 @@ var APPS = {
         scheduleSync();
       }catch(e){ toast("Screen share cancel / permission illa"); }
     };
+    $(".pc-full",win).onclick=function(){
+      var box=$(".pc-box",win);
+      if(box.requestFullscreen) box.requestFullscreen().catch(function(){ toggleMax(win); });
+      else toggleMax(win);
+    };
     $(".pc-stop",win).onclick=function(){
       if(stream){ stream.getTracks().forEach(function(t){t.stop();}); stream=null; }
       $(".pc-box",win).innerHTML='<div>🖥️ Screen share stop aayiduchu</div>'; scheduleSync();
     };
   }},
   controller:{name:"Controller", sub:"gamepad / mouse / 2nd phone", color:"#f9a8d4", w:560, h:600, body:function(){ return ''
-    + '<b>🎮 Bluetooth gamepad</b><p class="hint gp-status">Gamepad connect pannitu edhachu button press pannu…</p>'
+    + '<b>🎮 Bluetooth gamepad</b><p class="hint gp-status">Gamepad connect pannitu edhachu button press pannu…</p><div class="gp-live">Stick: — · Buttons: —</div>'
     + '<ul class="steps"><li><b>Left stick / D-pad</b> — cursor move</li><li><b>A / Cross</b> — click (pinch madhiri)</li><li><b>B / Circle</b> — mela iruka window close</li><li><b>Y / Triangle</b> — Apps launcher</li><li><b>X / Square</b> — VR Box toggle</li></ul>'
     + '<b>🖱️ Mouse + keyboard</b><ul class="steps"><li>Mouse drag — window move / resize, scroll — window ulla scroll</li><li><b>Esc</b> — keyboard close / VR exit</li><li><b>V</b> — VR Box, <b>H</b> — Head tracking, <b>K</b> — Keyboard, <b>A</b> — Apps</li></ul>'
-    + '<div class="note-box"><b>📱 Second phone controller:</b> innoru phone-a mouse-pad / controller-a pair panna server thevai, web version-la direct pair mudiyaadhu. Adhuku badhila Bluetooth gamepad, mouse, keyboard, illa kai pinch use pannu — ellaame inga work aagum.</div>'
+    + '<b>📱 Second phone controller — guide</b><ol class="steps"><li>Second phone-la Bluetooth ON panni, gamepad mode / Bluetooth keyboard app irundha pair pannu — key press inga keyboard shortcuts-a work aagum (<b>M</b> menu, <b>V</b> VR, <b>H</b> head, <b>Esc</b> close).</li><li>Bluetooth gamepad irundha phone Settings-la pair pannitu inga edhachu button press pannu — mela live status-la connected kaatum.</li><li>Direct phone-to-phone mouse-pad pair panna server thevai — web version-la adhu illa, native APK-la dhaan varum. Ippo kai pinch + gamepad + mouse/keyboard ellaame full-a work aagum.</li></ol>'
+    + '<p class="hint ct-head-status"></p>'
     + '<div class="row" style="margin-top:12px"><button class="btn primary ct-head">🧭 Head Tracking ON/OFF</button><button class="btn ct-center">🎯 Recenter</button></div>';
   }, init:function(win){
     win._gpStatus=$(".gp-status",win);
     updateGamepadStatus();
+    var live=$(".gp-live",win), hs=$(".ct-head-status",win);
+    var iv=setInterval(function(){
+      if(!document.body.contains(win)){ clearInterval(iv); return; }
+      var pads=navigator.getGamepads?navigator.getGamepads():[], pad=null;
+      for(var i=0;i<pads.length;i++) if(pads[i]&&pads[i].connected){ pad=pads[i]; break; }
+      if(pad){
+        var btns=[]; pad.buttons.forEach(function(b,bi){ if(b.pressed) btns.push(bi); });
+        live.textContent="✅ "+pad.id.slice(0,44)+" · Stick X "+(pad.axes[0]||0).toFixed(2)+" Y "+(pad.axes[1]||0).toFixed(2)+" · Buttons: "+(btns.length?btns.join(","):"—");
+      } else live.textContent="Stick: — · Buttons: — (gamepad connect aana inga live-a kaatum)";
+      hs.textContent="🧭 Head tracking: "+(state.headOn?"ON — 🎯 Recenter press panna ippo iruka direction dhaan center":"OFF — Head Tracking button press panni ON pannu");
+    },250);
     $(".ct-head",win).onclick=function(){ toggleHead(); };
     $(".ct-center",win).onclick=function(){ recenterHead(); };
   }},
@@ -4557,19 +4626,24 @@ var APPS = {
   }, init:function(win){
     var rec=null, chunks=[], raf=0, t0=0;
     var cv=document.createElement("canvas"); cv.width=540; cv.height=960;
+    var recBg=new Image(); recBg.src="assets/scene-"+state.place+".jpg";
     var ctx=cv.getContext("2d");
     function draw(){
       var cam=$("#cam");
       if(state.cameraOn && cam.readyState>=2){
         var vw=cam.videoWidth||540, vh=cam.videoHeight||960, sc=Math.max(540/vw,960/vh);
         ctx.drawImage(cam,(540-vw*sc)/2,(960-vh*sc)/2,vw*sc,vh*sc);
+      } else if(recBg.complete && recBg.naturalWidth){
+        var sc2=Math.max(540/recBg.naturalWidth,960/recBg.naturalHeight);
+        ctx.drawImage(recBg,(540-recBg.naturalWidth*sc2)/2,(960-recBg.naturalHeight*sc2)/2,recBg.naturalWidth*sc2,recBg.naturalHeight*sc2);
+        ctx.fillStyle="rgba(4,9,26,.28)"; ctx.fillRect(0,0,540,960);
       } else {
         var g=ctx.createLinearGradient(0,0,0,960);
-        g.addColorStop(0,"#243447"); g.addColorStop(1,"#0a0e13");
+        g.addColorStop(0,"#0a1430"); g.addColorStop(1,"#030612");
         ctx.fillStyle=g; ctx.fillRect(0,0,540,960);
       }
       ctx.fillStyle="rgba(0,0,0,.35)"; ctx.fillRect(0,0,540,84);
-      ctx.fillStyle="#2dd4bf"; ctx.font="800 34px Sora,sans-serif"; ctx.textAlign="left";
+      ctx.fillStyle="#f5b921"; ctx.font="800 34px Sora,sans-serif"; ctx.textAlign="left";
       ctx.fillText("Kichi OS VR",26,54);
       $$(".win").forEach(function(w){
         if(w.style.display==="none") return;
@@ -4613,19 +4687,30 @@ var APPS = {
     $(".rec-stop",win).onclick=function(){ if(rec&&rec.state!=="inactive") rec.stop(); };
   }},
   photos:{name:"Photos", sub:"gallery window", color:"#fde68a", w:600, h:580, body:function(){ return ''
-    + '<div class="row"><label class="btn primary" style="cursor:pointer">📁 Photos select pannu<input type="file" accept="image/*" multiple class="ph-file" hidden></label><span class="hint ph-count">Photo edhuvum illa</span></div>'
+    + '<div class="row"><label class="btn primary" style="cursor:pointer">📁 Photos select pannu<input type="file" accept="image/*" multiple class="ph-file" hidden></label><span class="hint ph-count"></span><button class="btn amber ph-bg" style="display:none">🌅 Background-a vechuko</button></div>'
     + '<img class="photo-big ph-big" alt="Selected photo" style="display:none">'
     + '<div class="photo-grid ph-grid"></div>'
     + '<p class="hint">Phone / PC-la iruka photos inga floating window-la paakalam. Photo tap panna perusa varum.</p>';
   }, init:function(win){
+    var grid0=$(".ph-grid",win), big0=$(".ph-big",win), bgBtn=$(".ph-bg",win), selPlace=null;
+    function show(url,placeId){ big0.src=url; big0.style.display="block"; selPlace=placeId||null; bgBtn.style.display=selPlace?"inline-flex":"none"; scheduleSync(); }
+    SCENERY.forEach(function(p){
+      var url="assets/scene-"+p.id+".jpg";
+      var img=document.createElement("img"); img.src=url; img.alt=p.short; img.loading="lazy";
+      img.onclick=function(){ show(url,p.id); };
+      grid0.appendChild(img);
+    });
+    show("assets/scene-"+state.place+".jpg", state.place);
+    $(".ph-count",win).textContent=grid0.children.length+" scenery photos — un photos-um add pannalam";
+    bgBtn.onclick=function(){ if(selPlace){ setPlace(selPlace); toast("🌅 Background maariduchu"); } };
     $(".ph-file",win).addEventListener("change",function(){
       var grid=$(".ph-grid",win), big=$(".ph-big",win), n=0;
       Array.prototype.forEach.call(this.files,function(f){
         var url=URL.createObjectURL(f); n++;
         var img=document.createElement("img"); img.src=url; img.alt=f.name;
-        img.onclick=function(){ big.src=url; big.style.display="block"; scheduleSync(); };
+        img.onclick=function(){ show(url,null); };
         grid.appendChild(img);
-        if(big.style.display==="none"){ big.src=url; big.style.display="block"; }
+        if(n===1) show(url,null);
       });
       $(".ph-count",win).textContent=grid.children.length+" photos";
       toast(n+" photos add aayiduchu 🖼️"); scheduleSync();
@@ -4636,7 +4721,9 @@ var APPS = {
     + '<div class="prompter-view tp-view"><div class="prompter-text tp-text"></div></div>'
     + '<div class="row" style="margin-top:12px"><button class="btn primary tp-play">▶ Play</button><button class="btn tp-reset">↺ Reset</button><button class="btn tp-mirror" aria-pressed="false">🪞 Mirror</button></div>'
     + '<div class="set-row"><span>Speed</span><input type="range" class="tp-speed" min="10" max="120" value="45" aria-label="Prompter speed"></div>'
-    + '<div class="set-row"><span>Font size</span><input type="range" class="tp-size" min="22" max="56" value="34" aria-label="Prompter font size"></div>';
+    + '<div class="set-row"><span>Font size</span><input type="range" class="tp-size" min="22" max="56" value="34" aria-label="Prompter font size"></div>'
+    + '<div class="row" style="margin-top:10px"><button class="btn tp-notes">📝 Notes-la irundhu load</button><button class="chip tp-sample" data-s="intro">Intro script</button><button class="chip tp-sample" data-s="review">Review script</button></div>'
+    + '<p class="hint">Play press panna text mela scroll aagum. Mirror mode glass teleprompter-ku. Speed / font size slider-la adjust pannu.</p>';
   }, init:function(win){
     var view=$(".tp-view",win), text=$(".tp-text",win), script=$(".tp-script",win);
     var y=0, playing=false, last=0;
@@ -4660,26 +4747,61 @@ var APPS = {
       this.classList.toggle("active",on); this.setAttribute("aria-pressed",on);
     };
     $(".tp-size",win).addEventListener("input",function(){ text.style.fontSize=this.value+"px"; });
+    $(".tp-notes",win).onclick=function(){
+      var nt=document.querySelector(".nt-text");
+      if(nt && nt.value.trim()){ script.value=nt.value; load(); y=0; toast("📝 Notes script load aayiduchu"); }
+      else toast("First Notes app-la script ezhudhu kichi 📝");
+    };
+    $$(".tp-sample",win).forEach(function(c){ c.onclick=function(){
+      script.value = c.dataset.s==="intro"
+        ? "Vanakkam ellarukum! Naan Kichi. Indha video-la namma Kichi OS VR pathi paaka porom. Kai dhaan controller, pinch dhaan click. Ready-a? Vaanga start pannalam!"
+        : "Innaiku indha product-a full-a test panna poren. First look, apram features, kadaisiya en honest opinion. Video mudiyum varai paarunga, unga karuthu comment-la sollunga!";
+      load(); y=0; toast("Script ready — ▶ Play press pannu");
+    }; });
   }},
   translate:{name:"Translate", sub:"English → Tamil", color:"#6ee7b7", w:540, h:560, body:function(){ return ''
     + '<div class="row"><input class="field tr-in" placeholder="English-la type pannu… e.g. thank you very much"><button class="btn primary tr-go">Translate</button></div>'
     + '<div class="note-box tr-out" style="margin-top:12px;font-size:17px">Tamil translation inga varum 🇮🇳</div>'
     + '<div class="row" style="margin-top:12px"><button class="chip" data-t="hello">hello</button><button class="chip" data-t="thank you">thank you</button><button class="chip" data-t="how are you">how are you</button><button class="chip" data-t="good morning">good morning</button><button class="chip" data-t="i am fine">i am fine</button></div>'
+    + '<div class="row" style="margin-top:12px"><button class="btn tr-dir" aria-pressed="false">⇄ Tamil → English</button><button class="btn tr-speak">🔊 Sathama padikkum</button></div>'
     + '<div class="row" style="margin-top:12px"><a class="btn amber tr-google" target="_blank" rel="noopener" href="https://translate.google.com/?sl=en&tl=ta">↗ Google Translate-la full-a paaru</a><button class="btn tr-copy">📋 Copy</button></div>'
     + '<p class="hint">Offline phrasebook + common words. Periya sentence-ku Google Translate open pannu — anga full translation kedakum.</p>';
   }, init:function(win){
     var PHRASES={"hello":"வணக்கம்","hi":"வணக்கம்","thank you":"நன்றி","thank you very much":"மிக்க நன்றி","how are you":"நீங்கள் எப்படி இருக்கிறீர்கள்?","i am fine":"நான் நன்றாக இருக்கிறேன்","good morning":"காலை வணக்கம்","good night":"இனிய இரவு","good evening":"மாலை வணக்கம்","welcome":"வரவேற்கிறோம்","please":"தயவுசெய்து","sorry":"மன்னிக்கவும்","yes":"ஆம்","no":"இல்லை","what is your name":"உங்கள் பெயர் என்ன?","my name is kichi":"என் பெயர் கிச்சி","i love you":"நான் உன்னை நேசிக்கிறேன்","see you later":"பிறகு பார்க்கலாம்","how much":"எவ்வளவு?","where are you":"நீங்கள் எங்கே இருக்கிறீர்கள்?","happy birthday":"பிறந்தநாள் வாழ்த்துகள்","congratulations":"வாழ்த்துகள்","good luck":"நல்வாழ்த்துகள்","wait":"காத்திருங்கள்","come here":"இங்கே வா","lets go":"போகலாம்","very good":"மிகவும் நன்று","beautiful":"அழகு","friend":"நண்பன்","family":"குடும்பம்","home":"வீடு","food":"உணவு","water":"தண்ணீர்","today":"இன்று","tomorrow":"நாளை","now":"இப்போது","help":"உதவி","doctor":"மருத்துவர்","exercise":"உடற்பயிற்சி","health":"ஆரோக்கியம்","game":"விளையாட்டு","video":"காணொளி","camera":"புகைப்படக் கருவி","hand":"கை","eye":"கண்","virtual reality":"மெய்நிகர் யதார்த்தம்"};
-    var input=$(".tr-in",win), out=$(".tr-out",win);
+    var input=$(".tr-in",win), out=$(".tr-out",win), dirTa=false;
+    var REV={}; Object.keys(PHRASES).forEach(function(k){ if(!REV[PHRASES[k]]) REV[PHRASES[k]]=k; });
     function go(){
-      var raw=input.value.trim(); if(!raw){ toast("First English type pannu"); return; }
+      var raw=input.value.trim(); if(!raw){ toast(dirTa?"First Tamil type pannu":"First English type pannu"); return; }
+      $(".tr-google",win).href="https://translate.google.com/?sl="+(dirTa?"ta&tl=en":"en&tl=ta")+"&text="+encodeURIComponent(raw)+"&op=translate";
+      if(dirTa){
+        if(REV[raw]){ out.textContent=REV[raw]; }
+        else{
+          var hit=0, mapped=raw.split(/\s+/).map(function(w){ if(REV[w]){ hit++; return REV[w]; } return w; });
+          out.textContent=hit?mapped.join(" "):"Indha Tamil phrasebook-la illa — keela Google Translate-la paaru 👇";
+        }
+        scheduleSync(); return;
+      }
       var key=raw.toLowerCase().replace(/[?.!]+$/,"");
-      $(".tr-google",win).href="https://translate.google.com/?sl=en&tl=ta&text="+encodeURIComponent(raw)+"&op=translate";
-      if(PHRASES[key]){ out.textContent=PHRASES[key]; return; }
-      var words=key.split(/\s+/), hit=0;
-      var mapped=words.map(function(w){ if(PHRASES[w]){ hit++; return PHRASES[w]; } return w; });
-      out.textContent=hit?mapped.join(" "):"Indha sentence phrasebook-la illa — keela Google Translate-la paaru 👇";
+      if(PHRASES[key]){ out.textContent=PHRASES[key]; scheduleSync(); return; }
+      var words=key.split(/\s+/), hit2=0;
+      var mapped2=words.map(function(w){ if(PHRASES[w]){ hit2++; return PHRASES[w]; } return w; });
+      out.textContent=hit2?mapped2.join(" "):"Indha sentence phrasebook-la illa — keela Google Translate-la paaru 👇";
       scheduleSync();
     }
+    $(".tr-dir",win).onclick=function(){
+      dirTa=!dirTa;
+      this.textContent=dirTa?"⇄ English → Tamil":"⇄ Tamil → English";
+      this.setAttribute("aria-pressed",dirTa);
+      input.placeholder=dirTa?"Tamil-la type pannu… e.g. நன்றி":"English-la type pannu… e.g. thank you very much";
+      out.textContent=dirTa?"English translation inga varum":"Tamil translation inga varum 🇮🇳";
+      toast(dirTa?"Tamil → English mode":"English → Tamil mode");
+    };
+    $(".tr-speak",win).onclick=function(){
+      if(!("speechSynthesis" in window)){ toast("Indha browser-la voice illa kichi"); return; }
+      var u=new SpeechSynthesisUtterance(out.textContent);
+      u.lang=dirTa?"en-IN":"ta-IN"; u.rate=0.92;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    };
     $(".tr-go",win).onclick=go;
     input.addEventListener("keydown",function(e){ if(e.key==="Enter") go(); });
     $$(".chip",win).forEach(function(c){ c.onclick=function(){ input.value=c.dataset.t; go(); }; });
@@ -4831,6 +4953,24 @@ var APPS = {
       };
     });
   }},
+  places:{name:"Places", sub:"scenery picker — thumbnail tap pannu", color:"#f5b921", w:640, h:640, body:function(){
+    var cards = SCENERY.map(function(p){
+      return '<button class="pl-card" data-place="'+p.id+'" aria-label="'+p.short+' scenery"><img src="assets/scene-'+p.id+'.jpg" alt="'+p.short+'"><span>'+p.name+'</span></button>';
+    }).join("");
+    return '<b>🌅 Virtual Places</b><p class="hint">Thumbnail tap panna background udane maarum — MR mode-la irundha room camera mela andha scenery blend aagum. Kai tracking ella mode-layum work aagum ✋</p>'
+      + '<div class="place-cards">'+cards+'</div>'
+      + '<div class="row"><button class="btn primary pl-scenery">🌅 Scenery mode</button><button class="btn pl-mr">🪟 MR mode</button><button class="btn pl-camera">📷 Camera mode</button><button class="btn pl-sound">🔊 Nature sound</button></div>'
+      + '<p class="hint pl-now" style="margin-top:10px"></p>'
+      + '<div class="note-box">Lake Sunrise, Paddy Field, Waterfall, Beach Dawn, Misty Hills, Starry Night — ellaame namba sondha Tamil Nadu nature scenery. Sound ON panna ovvoru place-kum etha birds / water / wind / crickets ambience varum.</div>';
+  }, init:function(win){
+    function now(){ var p=placeInfo(state.place); $(".pl-now",win).textContent="Ippo: "+(state.bgMode==="camera"?"📷 Camera (un room)":state.bgMode==="mr"?"🪟 MR — room + "+(p?p.name:""):"🌅 Scenery — "+(p?p.name:"")); updateBgToggle(); }
+    $$(".pl-card",win).forEach(function(b){ b.onclick=function(){ setPlace(b.dataset.place); setTimeout(now,60); }; });
+    $(".pl-scenery",win).onclick=function(){ showSceneryBg(); now(); };
+    $(".pl-mr",win).onclick=function(){ toggleBgMr().then(now); };
+    $(".pl-camera",win).onclick=function(){ toggleBgCamera().then(now); };
+    $(".pl-sound",win).onclick=function(){ toggleNatureSound(); };
+    now();
+  }},
   settings:{name:"Settings", sub:"adjust pannu", color:"#e2e8f0", w:520, h:600, body:function(){ return ''
     + '<b>Background — Camera / MR / Natural Scenery</b><p class="hint" style="margin:4px 0 0">Camera = un room passthrough. <b>MR</b> = room camera mela nature scenery blend (mela iruka 🪟 MR button). Scenery = Tamil Nadu nature. Kai tracking moonu-la-yum work aagum.</p><div class="place-grid" style="margin:10px 0 6px">'
     + PLACES.map(function(p){ return '<button class="place-btn" data-place="'+p.id+'" style="background:'+p.bg+'">'+p.name+'</button>'; }).join("")
@@ -4848,7 +4988,8 @@ var APPS = {
     + '<b style="display:block;margin-top:14px">🌐 Language / Mozhi</b><div class="lang-row">'
     + '<button class="chip set-lang" data-lang="english">English</button><button class="chip set-lang" data-lang="tanglish">Tanglish</button><button class="chip set-lang" data-lang="tamil">தமிழ்</button><button class="chip set-lang" data-lang="hindi">हिन्दी</button></div>'
     + '<div class="set-row"><span>Brightness</span><input type="range" class="set-bright" min="50" max="130" value="100" aria-label="Brightness"></div>'
-    + '<div class="set-row"><span>Battery saver<br><span class="hint">tracking slow, effects kammi</span></span><button class="btn set-battery" aria-pressed="false">OFF</button></div>'
+    + '<div class="set-row"><span>Battery saver<br><span class="hint set-bat-info">tracking slow, effects kammi</span></span><button class="btn set-battery" aria-pressed="false">OFF</button></div>'
+    + '<div class="set-row"><span>🥽 Lens test pattern<br><span class="hint">rendu gold cross-um lens center-la varanum — IPD slider-la adjust pannu</span></span><button class="btn set-lens" aria-pressed="false">OFF</button></div>'
     + '<div class="set-row"><span>Head tracking<br><span class="hint">gyro / camera-motion parallax</span></span><span class="row"><button class="btn set-head">ON / OFF</button><button class="btn set-center">🎯 Recenter</button></span></div>'
     + '<div class="set-row"><span>Lens spacing (IPD) <b class="set-ipd-val">0</b><br><span class="hint">VR box-la rendu eye image-um lens-ku center pannu. Keyboard [ ] um work aagum</span></span><input type="range" class="set-ipd" min="-60" max="60" step="2" value="0" aria-label="Lens spacing IPD"></div>'
     + '<div class="set-row"><span>Eye height <b class="set-eyey-val">0</b></span><input type="range" class="set-eyey" min="-40" max="40" step="2" value="0" aria-label="Eye height"></div>'
@@ -4898,6 +5039,20 @@ var APPS = {
       bat.setAttribute("aria-pressed", state.batterySaver);
       toast(state.batterySaver ? "🔋 Battery saver ON — tracking slow, effects kammi" : "Battery saver OFF");
     };
+    if(navigator.getBattery) navigator.getBattery().then(function(b){
+      var info=$(".set-bat-info",win);
+      function upd(){ if(info) info.textContent="Battery "+Math.round(b.level*100)+"%"+(b.charging?" · charging ⚡":"")+" — saver ON panna tracking slow, effects kammi"; }
+      upd(); b.addEventListener("levelchange",upd); b.addEventListener("chargingchange",upd);
+    }).catch(function(){});
+    var lensBtn=$(".set-lens",win);
+    lensBtn.onclick=function(){
+      var lt=document.getElementById("lensTest");
+      if(!lt){ lt=document.createElement("div"); lt.id="lensTest"; lt.innerHTML='<i style="left:25%"></i><i style="left:75%"></i>'; $("#stage").appendChild(lt); }
+      var on=lt.classList.toggle("on");
+      lensBtn.textContent=on?"ON":"OFF"; lensBtn.classList.toggle("active",on); lensBtn.setAttribute("aria-pressed",on);
+      toast(on?"🥽 Lens test ON — VR Box-la rendu cross-um center-la vechuko, IPD adjust pannu":"Lens test OFF");
+      scheduleSync();
+    };
     $(".set-head",win).onclick = function(){ toggleHead(); };
     $(".set-center",win).onclick = function(){ recenterHead(); };
     var ipdSlider = $(".set-ipd",win), ipdVal = $(".set-ipd-val",win);
@@ -4937,7 +5092,7 @@ var APPS = {
     + '<li><b>✋ Kai gestures (auto ON):</b> open palm 1 sec = menu open, fist = app close. Settings-la OFF pannaalam. <b>M</b> = menu, <b>Esc</b> = app close.</li>'
     + '<li><b>📺 OTT folder</b> — Netflix, Prime Video, Disney+ Hotstar, JioHotstar, SonyLIV, ZEE5, Aha, Sun NXT, YouTube. Login un sondha account-la, site block panna ↗ Veliya Open.</li>'
     + '<li><b>📈 Trading</b> — NIFTY / SENSEX / BANKNIFTY chart, watchlist, Groww / Angel One / Flattrade shortcuts, ₹500–₹1,000 budget calculator. Order inga poda mudiyaadhu.</li>'
-    + '<li><b>Recording</b> — 9:16 vertical video record + download.</li>'
+    + '<li><b>🌅 Places</b> — scenery thumbnail picker: Lake, Paddy, Waterfall, Beach, Hills, Night + MR / Camera mode + nature sound. Mela <b>Place</b> button-um idha dhaan open pannum.</li><li><b>Recording</b> — 9:16 vertical video record + download.</li>'
     + '<li><b>Photos / Teleprompter / Translate</b> — gallery, scrolling script, English→Tamil.</li>'
     + '<li><b>Cinema 360/3D</b> — SBS 3D + 360 drag-look video file.</li>'
     + '<li><b>Head button</b> — thalai thiruppuna scene konjam move aagum (parallax), 🎯 Recenter Settings-la.</li></ul>'
@@ -5016,6 +5171,7 @@ function openApp(id){
       if(openWins.games && id !== "games") openWins.games.style.display = "none";
     }
     existing.style.display = "flex";
+    if(id !== "apps" && openWins.apps && viewW() < 900) openWins.apps.style.display = "none";
     delete existing.dataset.userMoved;
     if(gameWin) layoutGameWin(existing, id);
     focusWin(existing); updateGameChrome(); scheduleSync(); return existing;
@@ -5029,6 +5185,7 @@ function openApp(id){
   state.cascade = (state.cascade + 1) % 4;
   var left = Math.max(8, Math.min(vw - w - 8, (vw - w)/2 + (state.cascade-1.5)*22));
   var top = Math.max(58, Math.min(vh - h - 104, (vh - h)/2 - 14 + (state.cascade-1.5)*16));
+  if(vw < 760 && !gameWin){ w = vw - 16; left = 8; top = 58; h = Math.min(h, vh - 170); }
   win.style.cssText = "left:"+left+"px;top:"+top+"px;width:"+w+"px;height:"+h+"px";
   win.innerHTML =
       '<div class="win-head"><div class="win-ico" style="background:'+app.color+'">'+ICONS[id]+'</div>'
@@ -5055,6 +5212,9 @@ function openApp(id){
   makeDraggable(win, $(".win-dragbar",win), "move");
   makeDraggable(win, $(".resize-handle",win), "resize");
   if(app.init) app.init(win);
+  /* phone-la app open aana Menu pinnadi maraiya koodadhu — Menu hide, app full munnadi */
+  if(id !== "apps" && openWins.apps && viewW() < 900) openWins.apps.style.display = "none";
+  focusWin(win);
   updateDock(); updateGameChrome(); scheduleSync();
   return win;
 }
@@ -5137,7 +5297,7 @@ function updateBgToggle(){
   if(scBtn){ scBtn.classList.toggle("active", onScenery); scBtn.setAttribute("aria-pressed", onScenery); }
   var p = placeInfo(state.place);
   if(name && p) name.textContent = p.short || p.name;
-  $$(".place-btn").forEach(function(b){
+  $$(".place-btn,.pl-card").forEach(function(b){
     b.classList.toggle("active", b.dataset.place === "passthrough" ? onCamera : ((onScenery || onMr) && b.dataset.place === state.place));
   });
 }
@@ -6048,7 +6208,7 @@ cursorTick();
 $("#btnCamera").onclick = toggleCamera;
 $("#btnHand").onclick = toggleHand;
 $("#btnVR").onclick = function(){ toggleVR(); };
-$("#btnPlace").onclick = cyclePlace;
+$("#btnPlace").onclick = function(){ hideWelcome(); openApp("places"); };
 $("#bgCameraBtn").onclick = toggleBgCamera;
 $("#bgMrBtn").onclick = toggleBgMr;
 $("#bgSceneryBtn").onclick = toggleBgScenery;
